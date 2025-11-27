@@ -1,0 +1,110 @@
+/* --- Глобальні стилі --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+}
+
+/* --- Навігація та Світіння Кнопок (Твій запит) --- */
+nav {
+    text-align: center;
+    padding: 15px 0;
+    background-color: #222;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.nav-button {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+    /* Анімація переходу для плавного свічення */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease; 
+}
+
+.nav-button:hover {
+    /* Ефект свічення */
+    background-color: #00e5ff; /* Яскравий, "технологічний" колір */
+    color: #1a1a1a;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.8), 0 0 30px rgba(0, 229, 255, 0.5); 
+    cursor: pointer;
+}
+
+/* --- Фонове Відео (Твій запит) --- */
+#hero-video {
+    position: relative;
+    height: 100vh; /* Висота всього екрана */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#background-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%; 
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: -1; /* Відправляє відео на задній план */
+    opacity: 0,6;
+}
+
+.hero-content {
+    z-index: 1; 
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Тінь для кращої читабельності */
+}
+
+/* --- Секції та Анімації "Випливання" --- */
+section {
+    padding: 80px 10%;
+    margin-bottom: 20px;
+    background-color: #2a2a2a;
+    border-bottom: 1px solid #444;
+}
+
+.content-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+/* Налаштування для картинок */
+section img {
+    width: 45%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* 1. ПОЧАТКОВИЙ СТАН: ПРИХОВАНІ */
+.image-slide-in-right, .text-slide-in {
+    opacity: 0; /* Невидимий */
+    transform: translateX(100px); /* Зсув на 100px праворуч (для тексту) */
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out; /* Плавний перехід */
+}
+
+/* Якщо ти хочеш, щоб картинка випливала зліва, а текст справа, просто зміни translateX: */
+#art .image-slide-in-right {
+    transform: translateX(-100px); /* Зсув ліворуч */
+}
+
+
+/* 2. КІНЦЕВИЙ СТАН: ВИДИМІ */
+/* Цей клас додасть JavaScript, коли елемент потрапить у видиму область */
+.is-visible {
+    opacity: 1; /* Стає видимим */
+    transform: translateX(0); /* Повертається на своє місце */
+}
